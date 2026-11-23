@@ -41,13 +41,12 @@ const name = lang === 'ko' ? `${pi.name_ko} (${pi.name_en})` : `${pi.name_en}, $
     font-size: clamp(1.6rem, 3vw, 2.15rem);
   }
 
-  /* 직함은 섹션 라벨과 같은 모양의 작은 대문자 라벨로 둔다. */
+  /* 직함은 작은 굵은 글씨로 둔다. 대문자·넓은 자간은 쓰지 않는다. */
   .pi-title {
     margin: 0 0 0.5rem;
     font-size: var(--text-xs);
     font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--accent);
   }
 

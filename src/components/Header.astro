@@ -96,7 +96,7 @@ const otherHref = alternatePath(Astro.url.pathname, otherLang);
     </nav>
 
     <div class="tools">
-      <a class="lang-switch" href={otherHref} lang={otherLang} aria-label={t('a11y.lang')}>
+      <a class="lang-switch" href={otherHref} lang={otherLang} aria-label={`${otherLabel} · ${t('a11y.lang')}`}>
         {otherLabel}
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
@@ -120,14 +120,22 @@ const otherHref = alternatePath(Astro.url.pathname, otherLang);
           item.children ? (
             item.children.map((sub) => (
               <li>
-                <a href={localizePath(sub.path, lang)} class={isActive(sub) ? 'active' : ''}>
+                <a
+                  href={localizePath(sub.path, lang)}
+                  class={isActive(sub) ? 'active' : ''}
+                  aria-current={isActive(sub) ? 'page' : undefined}
+                >
                   {t(sub.key)}
                 </a>
               </li>
             ))
           ) : (
             <li>
-              <a href={localizePath(item.path, lang)} class={isActive(item) ? 'active' : ''}>
+              <a
+                href={localizePath(item.path, lang)}
+                class={isActive(item) ? 'active' : ''}
+                aria-current={isActive(item) ? 'page' : undefined}
+              >
                 {t(item.key)}
               </a>
             </li>
@@ -135,7 +143,11 @@ const otherHref = alternatePath(Astro.url.pathname, otherLang);
         )
       }
       <li class="members">
-        <a href={localizePath('/members', lang)} class={isActive({ path: '/members' }) ? 'active' : ''}>
+        <a
+          href={localizePath('/members', lang)}
+          class={isActive({ path: '/members' }) ? 'active' : ''}
+          aria-current={isActive({ path: '/members' }) ? 'page' : undefined}
+        >
           {t('nav.members')}
         </a>
       </li>
@@ -279,6 +291,10 @@ const otherHref = alternatePath(Astro.url.pathname, otherLang);
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
+  }
+  .has-menu.dismissed .submenu {
+    opacity: 0;
+    visibility: hidden;
   }
   /* 메뉴와 상위 항목 사이의 빈 틈에서 마우스가 빠지지 않도록 */
   .has-menu::after {
@@ -426,9 +442,8 @@ const otherHref = alternatePath(Astro.url.pathname, otherLang);
     // 되돌리면 닫힌다. (WCAG 1.4.13 — 초점으로 띄운 내용은 Escape 로 닫을 수 있어야 함)
     const inMenu = document.activeElement?.closest('.has-menu');
     if (inMenu) {
+      inMenu.classList.add('dismissed');
       inMenu.querySelector(':scope > a')?.focus();
-      inMenu.blur?.();
-      document.activeElement?.blur();
       return;
     }
 
@@ -438,7 +453,16 @@ const otherHref = alternatePath(Astro.url.pathname, otherLang);
   });
 
   // 데스크톱 폭으로 넓어지면 열린 패널이 남지 않도록 정리한다.
-  matchMedia('(min-width: 1041px)').addEventListener('change', (e) => {
+  // Escape 로 닫은 드롭다운은 초점이나 마우스가 떠나면 다시 열 수 있게 한다.
+  document.querySelectorAll('.has-menu').forEach((menu) => {
+    const reset = () => menu.classList.remove('dismissed');
+    menu.addEventListener('mouseleave', reset);
+    menu.addEventListener('focusout', (e) => {
+      if (!menu.contains(e.relatedTarget)) reset();
+    });
+  });
+
+  matchMedia('(min-width: 1141px)').addEventListener('change', (e) => {
     if (e.matches) setOpen(false);
   });
 </script>

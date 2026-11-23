@@ -9,6 +9,7 @@ const d = item.data;
 const title = lang === 'ko' ? d.title_ko || d.title : d.title;
 const summary = lang === 'ko' ? d.summary_ko || d.summary : d.summary;
 const tag = lang === 'ko' ? d.tag_ko || d.tag : d.tag;
+const Heading = compact ? 'h3' : 'h2';
 const fileLabel = lang === 'ko' ? d.file_label_ko || d.file_label : d.file_label;
 ---
 
@@ -21,7 +22,7 @@ const fileLabel = lang === 'ko' ? d.file_label_ko || d.file_label : d.file_label
   </p>
 
   <div class="body">
-    <h3>{title}</h3>
+    <Heading class="title">{title}</Heading>
     {!compact && <p class="summary">{summary}</p>}
     {
       !compact && d.file && (
@@ -79,7 +80,7 @@ const fileLabel = lang === 'ko' ? d.file_label_ko || d.file_label : d.file_label
     white-space: nowrap;
   }
 
-  h3 {
+  .title {
     font-family: var(--font-sans);
     font-size: var(--text-base);
     font-weight: 620;
@@ -87,7 +88,7 @@ const fileLabel = lang === 'ko' ? d.file_label_ko || d.file_label : d.file_label
     margin: 0;
     letter-spacing: -0.008em;
   }
-  .compact h3 {
+  .compact .title {
     font-size: var(--text-lg);
   }
 

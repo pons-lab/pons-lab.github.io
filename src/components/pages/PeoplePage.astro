@@ -204,7 +204,6 @@ const piPhoto = asset(pi.photo);
 <section class="section members-band">
   <div class="container">
     <div class="section-head">
-      <p class="kicker">{t('people.members')}</p>
       <h2>{t('people.members')}</h2>
     </div>
 
@@ -365,11 +364,10 @@ const piPhoto = asset(pi.photo);
 
   .detail h3 {
     font-family: var(--font-sans);
-    font-size: var(--text-3xs);
-    font-weight: 650;
-    letter-spacing: 0.13em;
-    text-transform: uppercase;
-    color: var(--muted);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--ink);
     margin-bottom: 1rem;
   }
 
@@ -414,7 +412,7 @@ const piPhoto = asset(pi.photo);
     border-radius: 999px;
     background: var(--accent-soft);
     color: var(--accent-deep);
-    font-size: var(--text-3xs);
+    font-size: var(--text-2xs);
     font-weight: 650;
     letter-spacing: 0.02em;
     vertical-align: 1px;
@@ -461,7 +459,7 @@ const piPhoto = asset(pi.photo);
   }
 
   .fold .count {
-    font-size: var(--text-3xs);
+    font-size: var(--text-2xs);
     font-weight: 600;
     color: var(--muted);
     letter-spacing: 0;
@@ -501,8 +499,7 @@ const piPhoto = asset(pi.photo);
     font-family: var(--font-sans);
     font-size: var(--text-xs);
     font-weight: 650;
-    letter-spacing: 0.13em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink);
     margin-bottom: 1.1rem;
     padding-bottom: 0.7rem;
@@ -519,7 +516,7 @@ const piPhoto = asset(pi.photo);
     border-radius: 999px;
     background: var(--accent-soft);
     color: var(--accent);
-    font-size: var(--text-3xs);
+    font-size: var(--text-2xs);
     letter-spacing: 0;
   }
 
@@ -562,7 +559,7 @@ const piPhoto = asset(pi.photo);
   /* 현재 직위 이전의 재적 이력 (예: 석사 입학 전 학부연구생 기간) */
   .person-prior {
     margin: 0.15rem 0 0;
-    font-size: var(--text-3xs);
+    font-size: var(--text-2xs);
     color: var(--muted);
     line-height: 1.45;
     word-break: keep-all;

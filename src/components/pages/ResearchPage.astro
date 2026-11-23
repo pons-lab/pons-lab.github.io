@@ -19,14 +19,11 @@ const t = useTranslations(lang);
 <section class="section">
   <div class="container axes">
     {
-      research.axes.map((axis, i) => (
+      research.axes.map((axis) => (
         <article class="axis">
           <header class="axis-head">
-            <span class="num mono-num">{String(i + 1).padStart(2, '0')}</span>
-            <div>
-              <h2>{pick(axis, 'title', lang)}</h2>
-              <p class="lead">{pick(axis, 'lead', lang)}</p>
-            </div>
+            <h2>{pick(axis, 'title', lang)}</h2>
+            <p class="lead">{pick(axis, 'lead', lang)}</p>
           </header>
 
           {figure(axis.image) && (
@@ -106,24 +103,14 @@ const t = useTranslations(lang);
     gap: clamp(2.75rem, 6vw, 4.5rem);
   }
 
-  .axis-head {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 1rem;
-    align-items: start;
-    margin-bottom: clamp(1.5rem, 3vw, 2rem);
+  /* 축마다 굵은 잉크 선으로 나눈다. 번호 칩은 쓰지 않는다. */
+  .axis {
+    border-top: 2px solid var(--ink);
+    padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
   }
 
-  .num {
-    font-family: var(--font-display);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    color: var(--accent);
-    background: var(--accent-soft);
-    border-radius: 8px;
-    padding: 0.35rem 0.6rem;
-    line-height: 1;
-    margin-top: 0.5rem;
+  .axis-head {
+    margin-bottom: clamp(1.5rem, 3vw, 2rem);
   }
 
   .axis-head h2 {
@@ -162,7 +149,7 @@ const t = useTranslations(lang);
   /* 논문 도면을 가져다 쓴 경우 출처를 작게 밝힌다 */
   .topic-figure figcaption {
     padding: 0.45rem clamp(1.4rem, 2.4vw, 1.9rem) 0.5rem;
-    font-size: var(--text-3xs);
+    font-size: var(--text-2xs);
     line-height: 1.4;
     color: var(--muted);
     background: var(--card);
@@ -194,7 +181,7 @@ const t = useTranslations(lang);
   .refs a,
   .refs span {
     display: inline-block;
-    padding: 0.24rem 0.55rem;
+    padding: 0.3rem 0.55rem;
     border-radius: 999px;
     background: var(--accent-soft);
     color: var(--accent-deep);
@@ -250,7 +237,7 @@ const t = useTranslations(lang);
   .role {
     padding: 0.1rem 0.5rem;
     border-radius: 999px;
-    font-size: var(--text-3xs);
+    font-size: var(--text-2xs);
     font-weight: 650;
     letter-spacing: 0.02em;
   }
