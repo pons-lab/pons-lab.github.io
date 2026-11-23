@@ -55,3 +55,6 @@ local.paths.json
 
 # Hallmark skill output
 .hallmark/
+
+# Playwright MCP browser logs
+.playwright-mcp/

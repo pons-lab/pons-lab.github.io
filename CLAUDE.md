@@ -5,7 +5,7 @@
 - **국문 명칭**: 뇌·신체·기계 인터페이스 연구실. 국문명은 영문 직역이 아니라 같은 철학(뇌+몸+잇기)을 담은 별도 명칭이다.
 - **병기 원칙 (중요)**: 국문명을 표기할 때는 항상 "뇌·신체·기계 인터페이스 연구실(PONS Lab)"처럼 영문 약칭을 병기한다. 한국어 페이지(/ko/)의 사이트 제목·푸터·소개문 전부 이 원칙을 따른다.
 
-- **태그라인**: "Bridging brain, body, and technology" — 메인 페이지 히어로와 사이트 메타 설명에 사용. pons는 뇌와 몸 사이 신호를 잇는 뇌 구조 뇌교에서 따온 이름이다. 다리 비유는 문구에 쓰지 않는다.
+- **태그라인**: "Connecting brain, body, and technology" (2026-11-23 "Bridging" 에서 바꿈) — 메인 페이지 히어로와 사이트 메타 설명에 사용. pons는 뇌와 몸 사이 신호를 잇는 뇌 구조 뇌교에서 따온 이름이다. 다리 비유는 문구에 쓰지 않는다.
 - **브랜드 스토리 ("Why PONS?")**: 메인 페이지 히어로 아래(또는 연구실 소개 섹션)에 이름의 유래를 소개하는 짧은 섹션을 넣는다. 아래 문구를 그대로 사용 (site.yaml 또는 i18n 딕셔너리에 저장):
   - EN: "Our name, **PONS**, stands for *Physiological & On-body Neural Systems*. It is also the name of the brainstem structure that relays signals between the brain and the body. Our lab measures and interprets brain and body signals, and connects people with machines and everyday life with healthcare technology."
   - KO: "연구실 이름 **PONS**는 *Physiological & On-body Neural Systems*의 약자이자, 뇌와 몸 사이의 신호를 이어주는 뇌 구조 '뇌교(pons)'의 이름이기도 합니다. 우리 연구실은 뇌와 몸의 신호를 측정하고 해석해, 사람과 기계, 일상과 헬스케어 기술을 연결합니다."
