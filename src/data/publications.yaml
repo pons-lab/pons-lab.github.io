@@ -23,15 +23,16 @@ journals:
       Perioperative Monitoring with Clinical Validation in the Operating Room
     featured: false
   - id: 28
-    status: accepted
+    year: 2026
     authors: >-
-      Hoon Yi1, Roxana C. Chicas1*, Hyunwoo Seo1, Yixuan Liu1, Hodam Kim, Tae
-      Woog Kang, Seunghyeb Ban, Jimin Lee, Ka Ram Kim, Ernesto Ruiz, Jeff M.
+      Hoon Yi1, Roxana C. Chicas1*, Hyunwoo Seo1, Yixuan Liu1, Seunghyeb Ban,
+      Hodam Kim, Tae Woog Kang, Jimin Lee, Ka Ram Kim, Ernesto Ruiz, Jeff M.
       Sands, Chiehyeon Lim, Li Xiong, Vicki Hertzberg, and Woon-Hong Yeo*
     title: >-
-      An All-in-One Wearable Platform Offers a Continuous Assessment and Early
+      An All-in-One Wearable Platform Offers Continuous Assessment and Early
       Diagnosis of Acute Kidney Injury for Outdoor Workers
     venue: Nature Communications
+    doi: 10.1038/s41467-026-79346-3
     featured: false
   - id: 27
     year: 2026
